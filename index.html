@@ -726,12 +726,12 @@ function attendees(){return[...staffSel().map(s=>s+"@msc.org.mo"),...mails("attE
 function optional(){let o=cat==="A"?["guidalai@msc.org.mo"]:["sec@msc.org.mo"];
  if(cat==="B"){if($("q1").checked)o.push("anitalam@msc.org.mo");if($("q2").checked)o.push("guidalai@msc.org.mo");if($("q3").checked)o.push("prd@msc.org.mo");}
  return[...new Set([...o,...mails("optExt")])];}
-function locText(){return $("locKind").value==="in"?locSel().join("、"):$("locOutTxt").value.trim();}
+function locText(){if($("locKind").value==="in")return locSel().join("、");const loc=$("locOutTxt").value.trim();return loc?"館範圍以外，"+loc:"";}
 function body(){if(cat==="A")return`參與人次：${$("b1").value}\n學生人數（如有）：${$("b2").value}\n老師人數（如有）：${$("b3").value}\n年級（如有）：${$("b4").value}\n收費（如有）：${$("b5").value}\n內容：${$("b6").value}`;
  const rows=[...$("attendRows").querySelectorAll("tr")].map(tr=>[...tr.querySelectorAll("input")].map(i=>i.value.trim())).filter(r=>r.some(Boolean));
  const s=zhDT($("sd").value,+$("st").value),e=zhDT($("ed").value||$("sd").value,+$("et").value);
  let date="";if(s){if(AD()){date=s.d+(e&&e.d!==s.d?"至"+e.d:"")+"（全天）";}else{date=s.d+s.t;if(e)date+=(e.d===s.d?"至"+e.t:"至"+e.d+e.t);}}
- const loc=$("locKind").value==="in"?locSel().map(l=>"澳門科學館 – "+l).join("、"):$("locOutTxt").value.trim();
+ const loc=$("locKind").value==="in"?locSel().map(l=>"澳門科學館 – "+l).join("、"):locText();
  return`出席 : ${rows.map(r=>`${r[0]}（${r[1]}）– ${r[2]}`).join("\n　　　")}\n日期 : ${date}\n主題 : ${$("topic").value.trim()}\n地點：${loc}`;}
 
 function check(){const w=[];if(!cat)w.push("未選類別");if(!$("proj").value.trim())w.push("未輸入項目名稱 BBBB");
